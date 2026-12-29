@@ -282,6 +282,31 @@ export const SEED_PORTFOLIO: SeedPortfolioData = {
     "sortOrder": 4
   },
   {
+    "id": 10,
+    "slug": "codenexus",
+    "title": "CodeNexus",
+    "category": "Full-Stack",
+    "status": "live",
+    "year": 2026,
+    "summary": "Premium digital marketplace and engineering platform offering AI automation, full-stack web applications, and cybersecurity solutions with real-time telemetry and Stripe payments.",
+    "architectureNotes": "Next.js App Router with React 19, Tailwind CSS v4 frosted glass UI, interactive particle canvas, AI assistant, and Stripe checkout integration.",
+    "metricsBadge": "Full-Stack SaaS & Marketplace",
+    "techStack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Stripe"
+    ],
+    "thumbnailUrl": "",
+    "liveUrl": "https://vercel.app",
+    "repoUrl": "https://github.com",
+    "featured": true,
+    "published": true,
+    "sortOrder": 4
+  },
+  {
     "id": 5,
     "slug": "contextual-prompt-bi",
     "title": "Contextual Prompt & BI Framework",
