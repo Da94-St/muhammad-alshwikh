@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { desc, eq } from 'drizzle-orm';
 import { db } from '../../src/db/client.js';
-import { profileSettings, configRevisions } from '../../src/db/schema.js';
+import { profileSettings, configRevisions, profileRevisions } from '../../src/db/schema.js';
 import { SEED_PORTFOLIO } from '../../src/data/seedData.js';
 import { parseBody, verifyAdminRequest } from '../_auth.js';
 import type { VercelRequest, VercelResponse } from '../_types.js';

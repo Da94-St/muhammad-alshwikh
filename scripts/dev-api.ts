@@ -13,7 +13,7 @@ import projectsHandler from '../api/admin/projects.js';
 import experienceHandler from '../api/admin/experience.js';
 import skillsHandler from '../api/admin/skills.js';
 import messagesHandler from '../api/admin/messages.js';
-import restoreHandler from '../api/admin/restore.js';
+import restoreHandler from '../api/admin/profile.js';
 import uploadHandler from '../api/admin/upload.js';
 import type { VercelRequest, VercelResponse } from '../api/_types.js';
 
