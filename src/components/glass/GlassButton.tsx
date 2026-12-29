@@ -56,10 +56,12 @@ export function GlassButton(props: GlassButtonProps) {
   }
 
   if ('href' in props && props.href !== undefined) {
-    const { href, ...anchorRest } = rest as Omit<ExternalLinkProps, keyof BaseProps>;
+    const rawHref = props.href.trim();
+    const safeHref = /^https?:\/\//i.test(rawHref) || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:') || rawHref.startsWith('/') ? rawHref : `https://${rawHref}`;
+    const { href: _h, target = "_blank", rel = "noopener noreferrer", ...anchorRest } = rest as Omit<ExternalLinkProps, keyof BaseProps>; void _h;
     return (
       <div className={wrapClass}>
-        <a href={href} className={innerClass} {...anchorRest}>
+        <a href={safeHref} target={target} rel={rel} className={innerClass} {...anchorRest}>
           <span>{children}</span>
         </a>
         <div className="button-shadow" aria-hidden="true" />
