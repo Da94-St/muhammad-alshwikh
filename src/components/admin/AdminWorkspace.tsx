@@ -86,8 +86,8 @@ export function AdminWorkspace({ onLogout, onSaved }: { onLogout: () => void; on
       )}
 
       <div className="glass flex flex-wrap items-center justify-between gap-4 rounded-3xl p-5 sm:px-8 sm:py-5">
-        <div className="flex items-center gap-4">
-          <PhoenixMark size={44} alt="" />
+        <div className="flex items-center gap-3.5 sm:gap-4">
+          <div className="shrink-0"><PhoenixMark size={44} alt="" className="h-11 w-11" /></div>
           <div>
             <div className="flex items-center gap-2.5">
               <h1 className="text-2xl font-black tracking-tight text-[var(--color-ink)]">Command Center</h1>
@@ -99,9 +99,7 @@ export function AdminWorkspace({ onLogout, onSaved }: { onLogout: () => void; on
             <p className="text-md font-medium text-[var(--color-dim)]">Portfolio Content &amp; Telemetry Workspace</p>
           </div>
         </div>
-        <GlassButton type="button" variant="crimson" size="md" onClick={onLogout}>
-          Logout
-        </GlassButton>
+        <div className="w-full sm:w-auto"><GlassButton type="button" variant="crimson" size="md" wide onClick={onLogout}>Logout</GlassButton></div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

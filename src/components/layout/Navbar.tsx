@@ -13,15 +13,15 @@ export function Navbar() {
 
   return (
     <header className="sticky top-4 z-50 mx-auto w-[95vw]">
-      <nav className="glass flex items-center justify-between gap-4 rounded-2xl px-6 py-3.5">
+      <nav className="glass flex items-center justify-between gap-2 rounded-2xl px-3.5 py-2.5 sm:gap-4 sm:px-6 sm:py-3.5">
         <Link
           to={routes.home}
-          className="group flex shrink-0 items-center gap-3.5"
+          className="group flex min-w-0 items-center gap-2.5 sm:shrink-0 sm:gap-3.5"
           aria-label="Home"
           onClick={() => setOpen(false)}
         >
-          <PhoenixMark size={48} alt="" className="transition-transform duration-300 group-hover:rotate-6" />
-          <span className="nav-brand-gradient">{data.profile.fullName}</span>
+          <PhoenixMark size={48} alt="" className="h-9 w-9 shrink-0 transition-transform duration-300 group-hover:rotate-6 sm:h-12 sm:w-12" />
+          <span className="nav-brand-gradient truncate">{data.profile.fullName}</span>
         </Link>
 
         <ul className="hidden items-center gap-3 md:flex">
@@ -42,7 +42,7 @@ export function Navbar() {
           })}
         </ul>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <ThemeToggle />
           <button
             type="button"
