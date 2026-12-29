@@ -959,24 +959,6 @@ body {
   transform: translateY(2px) !important;
 }
 
-/* Unified Frosted Glass Transparency Across Navbar, Cards, Footer & Admin */
-.glass-nav,
-.glass,
-.glass-panel {
-  background: rgba(255, 255, 255, 0.54) !important;
-  backdrop-filter: blur(18px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
-  border: 1px solid rgba(15, 23, 42, 0.10) !important;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
-}
-[data-theme='dark'] .glass-nav,
-[data-theme='dark'] .glass,
-[data-theme='dark'] .glass-panel {
-  background: rgba(12, 18, 32, 0.56) !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
-}
-
 .footer-socials {
   display: flex;
   flex-wrap: nowrap;
@@ -988,18 +970,6 @@ body {
   height: 44px !important;
   min-width: 44px !important;
   min-height: 44px !important;
-}
-
-/* True Translucent Glass so Particles Show Behind Cards */
-.glass,
-.glass-panel {
-  background: rgba(255, 255, 255, 0.22) !important;
-  backdrop-filter: blur(10px) saturate(145%) !important;
-  -webkit-backdrop-filter: blur(10px) saturate(145%) !important;
-}
-[data-theme='dark'] .glass,
-[data-theme='dark'] .glass-panel {
-  background: rgba(12, 18, 32, 0.30) !important;
 }
 
 .hero-brand-gradient {
