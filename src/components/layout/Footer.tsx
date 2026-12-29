@@ -77,9 +77,16 @@ export function Footer() {
               </h4>
               <ul className="space-y-3">
                 <li>
-                  <a href={`mailto:${profile.email}`} className="footer-link break-all">
-                    {profile.email}
-                  </a>
+                  <a
+                href={`mailto:${profile.email}`}
+                className="inline-flex items-center gap-2 rounded-full border border-cyan-500/35 bg-cyan-500/10 px-3.5 py-1.5 text-[15px] font-extrabold text-sky-800 transition-all hover:border-cyan-500/60 hover:bg-cyan-500/15 dark:border-cyan-400/35 dark:bg-cyan-400/10 dark:text-cyan-300 dark:hover:bg-cyan-400/20"
+              >
+                <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>{profile.email}</span>
+              </a>
                 </li>
                 <li className="text-[15px] font-semibold text-[var(--color-dim)]">{profile.location}</li>
                 <li className="text-[15px] font-semibold text-[var(--color-dim)]">Response time: &lt; 24h</li>
