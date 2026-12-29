@@ -252,7 +252,7 @@ export const SEED_PORTFOLIO: SeedPortfolioData = {
       "AI"
     ],
     "thumbnailUrl": "/projects/nova-tech.png",
-    "liveUrl": "https://vercel.app",
+    "liveUrl": "https://nova-tech-da.vercel.app/",
     "repoUrl": "",
     "featured": true,
     "published": true,
@@ -300,7 +300,7 @@ export const SEED_PORTFOLIO: SeedPortfolioData = {
       "Stripe"
     ],
     "thumbnailUrl": "",
-    "liveUrl": "https://vercel.app",
+    "liveUrl": "https://codenexus-da.vercel.app/",
     "repoUrl": "https://github.com",
     "featured": true,
     "published": true,
