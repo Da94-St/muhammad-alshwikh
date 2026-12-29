@@ -205,7 +205,7 @@ export const SEED_PORTFOLIO: SeedPortfolioData = {
       "Vercel"
     ],
     "thumbnailUrl": "/projects/artec.png",
-    "liveUrl": "https://vercel.app",
+    "liveUrl": "https://artec-k.vercel.app/",
     "repoUrl": "",
     "featured": true,
     "published": true,
@@ -228,7 +228,7 @@ export const SEED_PORTFOLIO: SeedPortfolioData = {
       "Bolt AI"
     ],
     "thumbnailUrl": "/projects/voltique.png",
-    "liveUrl": "https://vercel.app",
+    "liveUrl": "https://voltique-bay.vercel.app/",
     "repoUrl": "",
     "featured": true,
     "published": true,
@@ -275,7 +275,7 @@ export const SEED_PORTFOLIO: SeedPortfolioData = {
       "Tailwind"
     ],
     "thumbnailUrl": "/projects/distrovisor.png",
-    "liveUrl": "https://vercel.app",
+    "liveUrl": "https://distro-visor.vercel.app/",
     "repoUrl": "",
     "featured": false,
     "published": true,
