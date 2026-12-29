@@ -79,7 +79,7 @@ export function Footer() {
                 <li>
                   <a
                 href={`mailto:${profile.email}`}
-                className="glass-pill inline-flex items-center gap-2.5 px-4 py-2 text-[15px] font-extrabold !text-[var(--color-ink)] transition-all hover:-translate-y-0.5 hover:border-sky-500/50 dark:!text-white"
+                className="inline-flex items-center gap-2.5 rounded-full border border-sky-600/35 bg-white/75 px-4 py-2 text-[15px] font-extrabold text-slate-900 shadow-sm transition-all hover:-translate-y-0.5 hover:border-sky-600/60 hover:bg-white dark:border-cyan-400/35 dark:bg-slate-900/75 dark:text-white dark:hover:bg-slate-900"
               >
                 <svg className="h-4 w-4 shrink-0 text-sky-600 dark:text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <rect width="20" height="16" x="2" y="4" rx="2" />

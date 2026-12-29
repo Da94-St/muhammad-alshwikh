@@ -4,8 +4,8 @@
   --text-md: 1.05rem;
   --color-bg: #f3f4f6;
   --color-bg-2: #f4f6f9;
-  --color-glass: rgba(255, 255, 255, 0.58);
-  --color-glass-hi: rgba(255, 255, 255, 0.78);
+  --color-glass: rgba(255, 255, 255, 0.65);
+  --color-glass-hi: rgba(255, 255, 255, 0.85);
   --color-line: rgba(15, 23, 42, 0.12);
   --color-line-hi: rgba(255, 255, 255, 0.85);
   --color-ink: #0f172a;
@@ -1970,20 +1970,16 @@ body {
 
 
 
-/* Exact Light Theme Glass Transparency (Matched to Reference Project) */
-:root:not([data-theme='dark']) .glass,
-:root:not([data-theme='dark']) .glass-panel,
-:root:not([data-theme='dark']) .admin-login-card {
-  background: rgba(255, 255, 255, 0.40) !important;
-  border: 1px solid rgba(255, 255, 255, 0.50) !important;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
+
+/* Direct Light & Dark Glass Surface Rules (Identical in Vite Dev & Vercel Production Build) */
+.glass {
+  background: var(--color-glass) !important;
+  backdrop-filter: blur(16px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(165%) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.10), inset 0 1px 0 var(--color-line-hi) !important;
 }
-:root:not([data-theme='dark']) .glass-input {
-  background: rgba(255, 255, 255, 0.50) !important;
-  border: 1px solid rgba(255, 255, 255, 0.60) !important;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
+.glass-panel {
+  background: var(--color-glass-hi) !important;
+  backdrop-filter: blur(14px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
 }
