@@ -1,3 +1,4 @@
+import { GlassButton } from '../glass/GlassButton';
 import { Link } from 'react-router-dom';
 import { routes } from '../../lib/routes';
 import { PhoenixMark } from '../icons/PhoenixMark';
@@ -77,16 +78,18 @@ export function Footer() {
               </h4>
               <ul className="space-y-3">
                 <li>
-                  <a
+                  <GlassButton
                 href={`mailto:${profile.email}`}
-                className="inline-flex items-center gap-2.5 rounded-full border border-sky-600/35 bg-white/75 px-4 py-2 text-[15px] font-extrabold text-slate-900 shadow-sm transition-all hover:-translate-y-0.5 hover:border-sky-600/60 hover:bg-white dark:border-cyan-400/35 dark:bg-slate-900/75 dark:text-white dark:hover:bg-slate-900"
+                variant="brand"
+                size="sm"
+                className="normal-case"
               >
-                <svg className="h-4 w-4 shrink-0 text-sky-600 dark:text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <rect width="20" height="16" x="2" y="4" rx="2" />
                   <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                 </svg>
-                <span>{profile.email}</span>
-              </a>
+                <span className="!p-0 !normal-case !tracking-normal !text-[14px] !font-extrabold">{profile.email}</span>
+              </GlassButton>
                 </li>
                 <li className="text-[15px] font-semibold text-[var(--color-dim)]">{profile.location}</li>
                 <li className="text-[15px] font-semibold text-[var(--color-dim)]">Response time: &lt; 24h</li>
