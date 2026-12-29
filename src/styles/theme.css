@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
   --text-md: 1.05rem;
@@ -69,9 +70,9 @@ body {
   inset: 0;
   z-index: -10;
   pointer-events: none;
-  overflow: hidden;
-  background: #ffffff;
   isolation: isolate;
+  overflow: hidden;
+  background: #f3f4f6;
 }
 [data-theme='dark'] .ambient-backdrop {
   background: #07090e;
@@ -1982,4 +1983,20 @@ body {
   background: var(--color-glass-hi) !important;
   backdrop-filter: blur(14px) saturate(160%) !important;
   -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
+}
+
+/* Frosted Light Mode Glass Contrast over #f3f4f6 Surface */
+.glass,
+.glass-panel {
+  background: rgba(255, 255, 255, 0.58) !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(16px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(165%) !important;
+  box-shadow: 0 8px 32px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+[data-theme='dark'] .glass,
+[data-theme='dark'] .glass-panel {
+  background: rgba(15, 23, 42, 0.62) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
 }
