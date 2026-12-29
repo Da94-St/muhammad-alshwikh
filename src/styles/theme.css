@@ -1969,31 +1969,21 @@ body {
 [data-theme='dark'] .glass { box-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important; }
 
 
-/* Site-Wide Rich Frosted Glass Opacity (Prevents Background Constellation Bleed-Through) */
-.glass {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.80), rgba(248, 250, 252, 0.68)) !important;
-  backdrop-filter: blur(24px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.92) !important;
-  box-shadow:
-    0 12px 32px -8px rgba(15, 23, 42, 0.09),
-    0 2px 6px -1px rgba(15, 23, 42, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+
+/* Exact Light Theme Glass Transparency (Matched to Reference Project) */
+:root:not([data-theme='dark']) .glass,
+:root:not([data-theme='dark']) .glass-panel,
+:root:not([data-theme='dark']) .admin-login-card {
+  background: rgba(255, 255, 255, 0.40) !important;
+  border: 1px solid rgba(255, 255, 255, 0.50) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
 }
-[data-theme='dark'] .glass {
-  background: linear-gradient(145deg, rgba(15, 23, 42, 0.80), rgba(10, 15, 28, 0.70)) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  box-shadow:
-    0 16px 36px -8px rgba(0, 0, 0, 0.50),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
-}
-.glass-panel {
-  background: rgba(255, 255, 255, 0.72) !important;
-  backdrop-filter: blur(18px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.85) !important;
-}
-[data-theme='dark'] .glass-panel {
-  background: rgba(15, 23, 42, 0.68) !important;
-  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+:root:not([data-theme='dark']) .glass-input {
+  background: rgba(255, 255, 255, 0.50) !important;
+  border: 1px solid rgba(255, 255, 255, 0.60) !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
 }
