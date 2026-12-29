@@ -9,11 +9,11 @@ export function Layout() {
   return (
     <div className="flex min-h-screen flex-col">
       <SiteBackground />
-      <div className="relative z-20"><Navbar /></div>
-      <main className="relative z-10 flex-1 pt-2">
+      <Navbar />
+      <main className="flex-1 pt-2">
         <Outlet />
       </main>
-      <div className="relative z-10"><Footer /></div>
+      <Footer />
     </div>
   );
 }

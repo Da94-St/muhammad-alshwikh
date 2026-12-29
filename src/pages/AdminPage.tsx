@@ -48,8 +48,8 @@ export default function AdminPage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <SiteBackground /><div className="relative z-20"><Navbar /></div>
-      <main className="relative z-10 flex-1 flex flex-col justify-center py-10">
+      <SiteBackground /><Navbar />
+      <main className="flex-1 flex flex-col justify-center py-10">
         {authState === 'checking' && <div className="mx-auto w-[92vw] max-w-[440px] glass rounded-3xl p-10 text-center"><div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-2 border-cyan-500 border-t-transparent" /></div>}
         {authState === 'guest' && (
           <div className="mx-auto w-[92vw] max-w-[460px]">
@@ -77,7 +77,7 @@ export default function AdminPage() {
         )}
         {authState === 'authed' && <AdminWorkspace onLogout={handleLogout} onSaved={refresh} />}
       </main>
-      <div className="relative z-10"><Footer /></div>
+      <Footer />
     </div>
   );
 }
