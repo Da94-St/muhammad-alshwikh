@@ -13,7 +13,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-4 z-50 mx-auto w-[95vw]">
-      <nav className="glass-nav flex items-center justify-between gap-4 rounded-2xl px-6 py-3.5">
+      <nav className="glass flex items-center justify-between gap-4 rounded-2xl px-6 py-3.5">
         <Link
           to={routes.home}
           className="group flex shrink-0 items-center gap-3.5"
@@ -70,7 +70,7 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <div className="glass-nav mt-2.5 rounded-2xl p-4 md:hidden">
+        <div className="glass mt-2.5 rounded-2xl p-4 md:hidden">
           <ul className="flex flex-col gap-2.5">
             {navItems.map((item) => {
               const isActive = item.href === routes.home ? pathname === '/' : pathname.startsWith(item.href);
