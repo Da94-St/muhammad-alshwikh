@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { desc, eq } from 'drizzle-orm';
 import { db } from '../../src/db/client.js';
-import { profileSettings, configRevisions, profileRevisions } from '../../src/db/schema.js';
+import { profileSettings, configRevisions } from '../../src/db/schema.js';
 import { SEED_PORTFOLIO } from '../../src/data/seedData.js';
 import { parseBody, verifyAdminRequest } from '../_auth.js';
 import type { VercelRequest, VercelResponse } from '../_types.js';
@@ -26,7 +26,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const rawBody = parseBody(req) as Record<string, unknown>;
     const revId = Number(rawBody?.revisionId);
     if (!revId) { res.status(400).json({ error: 'Invalid revisionId' }); return; }
-    const [rev] = await db.select().from(profileRevisions).where(eq(profileRevisions.id, revId)).limit(1);
+    const [rev] = await db.select().from(configRevisions).where(eq(configRevisions.id, revId)).limit(1);
     if (!rev) { res.status(404).json({ error: 'Revision not found' }); return; }
     const [current] = await db.select().from(profileSettings).limit(1);
     if (!current) { res.status(404).json({ error: 'Profile settings missing' }); return; }
