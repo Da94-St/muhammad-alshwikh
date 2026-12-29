@@ -1,117 +1,119 @@
 import { Link } from 'react-router-dom';
 import { routes } from '../../lib/routes';
 import { PhoenixMark } from '../icons/PhoenixMark';
-import { SocialRow } from '../social/SocialRow';
-import { profile } from '../../data/profile';
+import { PLATFORM_STYLES, resolvePlatform, SocialPlatformIcon } from '../icons/SocialIconResolver';
+import { usePortfolio } from '../../context/PortfolioContext';
+
+const SERVICES = [
+  'AI & LLM Pipelines',
+  'Full-Stack Web Apps',
+  'Data & ML Analytics',
+  'Cybersecurity',
+  'Freelance Consulting',
+];
 
 export function Footer() {
   const year = new Date().getFullYear();
-  const email =
-    profile.email === 'FILL_ME_IN' ? 'hello@example.com' : profile.email;
-  const location =
-    profile.location === 'FILL_ME_IN' ? 'Location TBD' : profile.location;
+  const { data } = usePortfolio();
+  const { profile } = data;
 
   return (
-    <footer className="w-full border-t border-[var(--color-line)] bg-[var(--color-bg)]/70 backdrop-blur-md">
-      <div className="mx-auto w-[90vw] py-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.8fr_1fr_1fr_1.5fr] md:gap-10">
-          <div>
-            <Link
-              to={routes.home}
-              className="group flex items-center gap-2.5"
-              aria-label="Home"
-            >
-              <PhoenixMark
-                size={52}
-                alt=""
-                className="transition-transform duration-300 group-hover:rotate-3"
-              />
-              <span className="nav-name">Muhammad Alshwikh</span>
-            </Link>
-            <p className="mt-4 max-w-md text-md leading-relaxed text-[var(--color-dim)]">
-              Data, analytics, and cybersecurity. Freelance consultant building
-              tools and dashboards that ship.
-            </p>
-            <p className="mt-3 font-mono text-md uppercase tracking-widest text-[var(--color-dim)]">
-              {profile.availability === 'freelance'
-                ? '● Available for freelance'
-                : profile.availability === 'open'
-                  ? '● Open to offers'
-                  : '● Currently unavailable'}
-            </p>
-          </div>
+    <footer className="mx-auto mb-8 mt-24 w-[95vw]">
+      <div className="glass overflow-hidden rounded-3xl">
+        <div className="h-1 w-full bg-gradient-to-r from-cyan-500 via-violet-500 to-teal-400 opacity-75" />
 
-          <div>
-            <h4 className="mb-4 font-mono text-lg uppercase tracking-widest text-[var(--color-ink)]">
-              Navigate
-            </h4>
-            <ul className="space-y-2.5">
-              <li>
-                <Link to={routes.home} className="footer-link">Home</Link>
-              </li>
-              <li>
-                <Link to={routes.projects} className="footer-link">Projects</Link>
-              </li>
-              <li>
-                <Link to={routes.about} className="footer-link">About</Link>
-              </li>
-              <li>
-                <Link to={routes.contact} className="footer-link">Contact</Link>
-              </li>
-              <li>
-                <a
-                  href="/resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="footer-link"
-                >
-                  Resume ↗
-                </a>
-              </li>
-            </ul>
-          </div>
+        <div className="px-7 py-11 sm:px-10 md:px-12">
+          <div className="grid grid-cols-1 gap-10 text-center md:grid-cols-[1.75fr_1fr_1.15fr_1.5fr] md:gap-10 md:text-left">
+            <div>
+              <Link to={routes.home} className="group inline-flex items-center gap-3.5" aria-label="Home">
+                <PhoenixMark size={50} alt="" className="transition-transform duration-300 group-hover:rotate-6" />
+                <span className="nav-brand-gradient">{profile.fullName}</span>
+              </Link>
 
-          <div>
-            <h4 className="mb-4 font-mono text-lg uppercase tracking-widest text-[var(--color-ink)]">
-              Services
-            </h4>
-            <ul className="space-y-2.5">
-              <li><span className="footer-static">Data Analysis</span></li>
-              <li><span className="footer-static">AI &amp; Machine Learning</span></li>
-              <li><span className="footer-static">Cybersecurity</span></li>
-              <li><span className="footer-static">Analytics Engineering</span></li>
-              <li><span className="footer-static">Freelance Consulting</span></li>
-            </ul>
-          </div>
+              <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-[var(--color-dim)] md:mx-0">
+                {profile.headline}. End-to-end LLM/RAG pipelines, predictive analytics, and scalable TypeScript web systems.
+              </p>
 
-          <div>
-            <h4 className="mb-4 font-mono text-lg uppercase tracking-widest text-[var(--color-ink)]">
-              Contact
-            </h4>
-            <ul className="space-y-2.5">
-              <li>
-                <a href={`mailto:${email}`} className="footer-link">
-                  {email}
-                </a>
-              </li>
-              <li>
-                <span className="footer-static">{location}</span>
-              </li>
-              <li>
-                <span className="footer-static">Response time: ~24h</span>
-              </li>
-            </ul>
-            <div className="mt-4">
-              <SocialRow size="sm" nowrap />
+              <div className="mt-5 inline-flex items-center gap-2.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                <span className="online-heartbeat-dot h-2 w-2 rounded-full bg-emerald-400" />
+                {profile.availabilityText}
+              </div>
+            </div>
+
+            <div>
+              <h4 className="mb-4 text-lg font-black tracking-tight text-[var(--color-ink)]">
+                Navigate
+              </h4>
+              <ul className="space-y-3">
+                <li><Link to={routes.home} className="footer-link">Home</Link></li>
+                <li><Link to={routes.projects} className="footer-link">Projects</Link></li>
+                <li><Link to={routes.about} className="footer-link">About</Link></li>
+                <li><Link to={routes.contact} className="footer-link">Contact</Link></li>
+                <li>
+                  <a href={profile.resumeUrl || '/resume.pdf'} target="_blank" rel="noopener noreferrer" className="footer-link">
+                    Resume ↗
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="mb-4 text-lg font-black tracking-tight text-[var(--color-ink)]">
+                Services
+              </h4>
+              <ul className="flex flex-col items-center space-y-2.5 md:items-start">
+                {SERVICES.map((srv) => (
+                  <li key={srv} className="flex items-center gap-2.5 text-[15px] font-semibold text-[var(--color-dim)]">
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-500" />
+                    <span>{srv}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="mb-4 text-lg font-black tracking-tight text-[var(--color-ink)]">
+                Connect
+              </h4>
+              <ul className="space-y-3">
+                <li>
+                  <a href={`mailto:${profile.email}`} className="footer-link break-all">
+                    {profile.email}
+                  </a>
+                </li>
+                <li className="text-[15px] font-semibold text-[var(--color-dim)]">{profile.location}</li>
+                <li className="text-[15px] font-semibold text-[var(--color-dim)]">Response time: &lt; 24h</li>
+              </ul>
+
+              <div className="footer-socials mt-6 justify-center md:justify-start">
+                {profile.footerLinksJson.map((item) => {
+                  const key = resolvePlatform(item.platform, item.url, item.label);
+                  const st = PLATFORM_STYLES[key] ?? PLATFORM_STYLES.custom;
+                  return (
+                    <a
+                      key={item.id}
+                      href={item.url}
+                      target={item.url.startsWith('mailto:') ? undefined : '_blank'}
+                      rel={item.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                      aria-label={item.label}
+                      title={item.label}
+                      className="social-3d"
+                      style={{ backgroundColor: st.bg, color: st.fg }}
+                    >
+                      <SocialPlatformIcon platform={key} label={item.label} />
+                    </a>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div className="border-t border-[var(--color-line)]">
-        <div className="mx-auto flex w-[90vw] flex-col items-start justify-between gap-2 py-5 text-md text-[var(--color-dim)] sm:flex-row sm:items-center">
-          <p>© {year} Muhammad Alshwikh. All rights reserved.</p>
-          <p className="font-mono text-md">Built with React, Vite, Tailwind.</p>
+        <div className="border-t border-[var(--color-line)] px-7 py-5 sm:px-10 md:px-12">
+          <div className="flex flex-col items-center justify-between gap-2 text-center text-sm text-[var(--color-dim)] sm:flex-row sm:text-left">
+            <p className="font-medium">© {year} {profile.fullName}. All rights reserved.</p>
+            
+          </div>
         </div>
       </div>
     </footer>

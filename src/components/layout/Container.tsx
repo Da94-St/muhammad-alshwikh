@@ -6,11 +6,7 @@ interface ContainerProps {
   size?: 'narrow' | 'default' | 'wide';
 }
 
-export function Container({ children, className, size = 'default' }: ContainerProps) {
-  // All sizes are 90vw. `size` only affects internal rhythm for narrow reading.
-  const width = 'w-[90vw]';
-  const classes = ['mx-auto', width, className].filter(Boolean).join(' ');
-  // `size` retained for API compatibility; not used to constrain width.
-  void size;
+export function Container({ children, className }: ContainerProps) {
+  const classes = ['mx-auto w-[95vw]', className].filter(Boolean).join(' ');
   return <div className={classes}>{children}</div>;
 }

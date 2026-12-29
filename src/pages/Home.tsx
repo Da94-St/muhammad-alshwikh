@@ -1,156 +1,137 @@
 import { useNavigate } from 'react-router-dom';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { usePortfolio } from '../context/PortfolioContext';
 import { Section } from '../components/layout/Section';
-import { FeaturedFrame } from '../components/glass/FeaturedFrame';
 import { GlassButton } from '../components/glass/GlassButton';
-import { Chip } from '../components/ui/Chip';
 import { VectorBoundingBox } from '../components/glass/VectorBoundingBox';
-import { ProjectSlideshow } from '../components/portfolio/ProjectSlideshow';
-import { getFeaturedProject, getRecentProjects } from '../data/projects';
-import { profile } from '../data/profile';
 import { routes } from '../lib/routes';
 
 const TITLES = [
-  'AI Data Analyst',
-  'Machine Learning Specialist',
-  'Full-Stack Developer',
-  'Cybersecurity (in progress)',
-  'Freelance Consultant',
+  'AI Specialist and LLM Engineer',
+  'Full-Stack TypeScript Developer',
+  'Machine Learning and RAG Architect',
+  'Data Science and Predictive Analytics',
+  'Security and Cloud Systems',
 ];
 
 export default function Home() {
   const navigate = useNavigate();
-  usePageMeta({ title: profile.name, description: profile.bio });
+  const { data } = usePortfolio();
+  const { profile, projects } = data;
+  const vis = profile.sectionVisibilityJson;
 
-  const featured = getFeaturedProject();
-  const slideshow = getRecentProjects(4);
-
-  const locationLabel =
-    profile.location === 'FILL_ME_IN' ? 'Location TBD' : profile.location;
+  usePageMeta({ title: `${profile.fullName} — ${profile.headline}`, description: profile.bio });
+  const featured = projects.filter((p) => p.published && p.featured).slice(0, 3);
 
   return (
-    <>
-      <section className="relative border-b border-[var(--color-line)]">
-        <div className="mx-auto w-[90vw] py-14 md:py-20">
-          <div className="grid items-center gap-12 md:grid-cols-[auto_1fr]">
-            <div className="mx-auto md:mx-0">
-              <img
-                src="/mine.png"
-                alt={profile.name}
-                width={240}
-                height={240}
-                className="hero-portrait"
-              />
+    <div className="space-y-6">
+      {vis.hero !== false && (
+        <section className="mx-auto w-[95vw] pt-6 md:pt-10">
+          <div className="glass rounded-3xl p-7 sm:p-10 lg:p-14">
+            <div className="grid items-center gap-10 lg:grid-cols-[auto_1fr]">
+              <div className="relative mx-auto lg:mx-0">
+                <div className="rounded-full bg-gradient-to-tr from-cyan-500/40 via-violet-500/30 to-teal-400/40 p-1.5 shadow-[0_18px_45px_rgba(6,182,212,0.22)]">
+                  <img src="/mine.png" alt={profile.fullName} width={220} height={220} className="hero-portrait block" />
+                </div>
+                <span
+                  title={profile.availabilityText}
+                  className="online-heartbeat-dot absolute bottom-3.5 right-3.5 h-4 w-4 rounded-full bg-emerald-400"
+                />
+              </div>
+
+              <div className="text-center lg:text-left">
+                <div className="mb-4 inline-flex items-center gap-2.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-4 py-1.5 text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-300">
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse" />
+                  {profile.availabilityText}
+                </div>
+
+                <h1 className="hero-brand-gradient text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.05]">
+                  {profile.fullName}
+                </h1>
+
+                <p className="mt-3 bg-gradient-to-r from-cyan-600 via-sky-600 to-violet-600 bg-clip-text text-xl sm:text-3xl font-extrabold text-transparent dark:from-cyan-400 dark:via-sky-400 dark:to-violet-400">
+                  {profile.headline}
+                </p>
+
+                <p className="mt-4 max-w-3xl text-base sm:text-lg leading-relaxed text-[var(--color-dim)]">
+                  {profile.subheadline}
+                </p>
+
+                <div className="mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+                  <GlassButton variant="brand" size="lg" onClick={() => navigate(routes.projects)}>View Projects</GlassButton>
+                  <GlassButton variant="teal" size="lg" href={profile.resumeUrl || '/resume.pdf'} target="_blank" rel="noopener noreferrer">Download CV</GlassButton>
+                  <GlassButton variant="purple" size="lg" onClick={() => navigate(routes.contact)}>Get in Touch</GlassButton>
+                </div>
+              </div>
             </div>
 
-            <div className="text-center md:text-left">
-              <p className="mb-3 font-mono text-sm uppercase tracking-widest text-[var(--color-dim)]">
-                {profile.nickname} · {profile.handle}
-              </p>
-
-              <h1 className="hero-name">{profile.name}</h1>
-
-              <p className="mt-6 max-w-xl text-xl text-[var(--color-dim)]">
-                {profile.role}
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-4 md:justify-start">
-                <GlassButton
-                  tone="crimson"
-                  onClick={() => navigate(routes.projects)}
-                >
-                  View projects
-                </GlassButton>
-                <GlassButton onClick={() => navigate(routes.contact)}>
-                  Get in touch
-                </GlassButton>
+            <div className="mt-12 flex w-full justify-center pb-4">
+              <div className="w-full max-w-3xl">
+                <VectorBoundingBox
+                  label={profile.fullName}
+                  hoverLabel={<span className="vbb-titles">{TITLES.map((t) => <span key={t}>{t}</span>)}</span>}
+                  hint1="Hover to reveal specializations"
+                  hint2="Click to start a conversation"
+                  onClick={() => navigate(routes.contact)}
+                />
               </div>
             </div>
           </div>
+        </section>
+      )}
 
-          <div className="mt-14 flex w-full justify-center">
-            <div className="w-full max-w-[680px]">
-              <VectorBoundingBox
-                size="large"
-                label={profile.name}
-                hoverLabel={
-                  <span className="vbb-titles">
-                    {TITLES.map((t) => (
-                      <span key={t}>{t}</span>
-                    ))}
-                  </span>
-                }
-                hint1="Hover to reveal titles"
-                hint2="Click to get in touch"
-                focusLabel="Press Enter to get in touch"
-                onClick={() => navigate(routes.contact)}
-              />
-            </div>
+      {vis.projects !== false && featured.length > 0 && (
+        <Section eyebrow="Featured Work" title="Selected Projects">
+          <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+            {featured.map((proj) => (
+              <article
+                key={proj.slug}
+                onClick={() => navigate(routes.projectDetail(proj.slug))}
+                className="glass group cursor-pointer overflow-hidden rounded-3xl flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5"
+              >
+                <div>
+                  <div className="relative aspect-video w-full overflow-hidden border-b border-[var(--color-line)]">
+                    {proj.thumbnailUrl && (
+                      <img
+                        src={proj.thumbnailUrl}
+                        alt={proj.title}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                    )}
+                    <span className="absolute left-4 top-4 rounded-full bg-slate-950/75 px-3 py-1 font-mono text-xs font-semibold text-cyan-300 backdrop-blur-md">
+                      {proj.category}
+                    </span>
+                  </div>
+                  <div className="p-6">
+                    <h3 className="text-xl font-bold text-[var(--color-ink)] group-hover:text-[var(--color-accent)] transition-colors">
+                      {proj.title}
+                    </h3>
+                    <p className="mt-2 line-clamp-2 text-base text-[var(--color-dim)]">
+                      {proj.summary}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between border-t border-[var(--color-line)] px-6 py-4" onClick={(e) => e.stopPropagation()}>
+                  <GlassButton variant="brand" size="md" onClick={() => navigate(routes.projectDetail(proj.slug))}>
+                    View Details →
+                  </GlassButton>
+                  {proj.liveUrl && (
+                    <GlassButton variant="teal" size="md" href={proj.liveUrl} target="_blank" rel="noopener noreferrer">
+                      Live ↗
+                    </GlassButton>
+                  )}
+                </div>
+              </article>
+            ))}
           </div>
-        </div>
-      </section>
-
-      {featured && (
-        <Section eyebrow="Featured" title="Selected work">
-          <div className="grid gap-10 md:grid-cols-[1fr_auto] md:items-center">
-            <div>
-              <p className="font-mono text-sm uppercase tracking-widest text-[var(--color-dim)]">
-                {featured.category} · {featured.year}
-              </p>
-              <h3 className="mt-3 text-3xl font-bold tracking-tight text-[var(--color-ink)] md:text-4xl">
-                {featured.title}
-              </h3>
-              <p className="mt-4 max-w-xl text-lg leading-relaxed text-[var(--color-dim)]">
-                {featured.tagline}
-              </p>
-              {featured.stack.length > 0 && (
-                <ul className="mt-6 flex flex-wrap gap-2">
-                  {featured.stack.map((s) => (
-                    <li key={s}>
-                      <Chip>{s}</Chip>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-
-            <div className="flex justify-start md:justify-end">
-              <FeaturedFrame
-                label="Open case study"
-                hoverLabel="View full project"
-                focusLabel="Press Enter to open"
-                onClick={() => navigate(routes.projectDetail(featured.slug))}
-              />
-            </div>
+          <div className="mt-10 flex justify-center">
+            <GlassButton variant="purple" size="md" onClick={() => navigate(routes.projects)}>Explore All Projects →</GlassButton>
           </div>
         </Section>
       )}
-
-      {slideshow.length > 0 && (
-        <Section eyebrow="Recent" title="More projects">
-          <ProjectSlideshow projects={slideshow} />
-          <div className="mt-8">
-            <GlassButton tone="accent" onClick={() => navigate(routes.projects)}>
-              All projects
-            </GlassButton>
-          </div>
-        </Section>
-      )}
-
-      <Section eyebrow="About" title="A short version">
-        <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
-          <p className="max-w-2xl text-lg leading-relaxed text-[var(--color-dim)]">
-            Based in {locationLabel}. {profile.bio} Currently available for{' '}
-            <span className="text-[var(--color-ink)]">
-              {profile.availability}
-            </span>{' '}
-            work.
-          </p>
-          <GlassButton tone="warm" onClick={() => navigate(routes.about)}>
-            Read more
-          </GlassButton>
-        </div>
-      </Section>
-    </>
+    </div>
   );
 }
+
+

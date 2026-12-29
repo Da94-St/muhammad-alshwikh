@@ -1,64 +1,57 @@
 import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { routes, navItems } from '../../lib/routes';
 import { PhoenixMark } from '../icons/PhoenixMark';
 import { ThemeToggle } from '../glass/ThemeToggle';
+import { GlassButton } from '../glass/GlassButton';
+import { usePortfolio } from '../../context/PortfolioContext';
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
-  const handleNavClick = () => setOpen(false);
+  const { pathname } = useLocation();
+  const { data } = usePortfolio();
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[var(--color-line)] bg-[var(--color-bg)]/70 backdrop-blur-md">
-      <nav className="mx-auto flex w-[96vw] items-center gap-10 py-3">
+    <header className="sticky top-4 z-50 mx-auto w-[95vw]">
+      <nav className="glass-nav flex items-center justify-between gap-4 rounded-2xl px-6 py-3.5">
         <Link
           to={routes.home}
-          className="group flex shrink-0 items-center gap-1.5"
+          className="group flex shrink-0 items-center gap-3.5"
           aria-label="Home"
-          onClick={handleNavClick}
+          onClick={() => setOpen(false)}
         >
-          <PhoenixMark
-            size={46}
-            alt=""
-            className="transition-transform duration-300 group-hover:rotate-3"
-          />
-          <span className="nav-name hidden sm:inline">Muhammad Alshwikh</span>
+          <PhoenixMark size={48} alt="" className="transition-transform duration-300 group-hover:rotate-6" />
+          <span className="nav-brand-gradient">{data.profile.fullName}</span>
         </Link>
 
-        <ul className="hidden items-center gap-2 md:flex">
-          {navItems.map((item) => (
-            <li key={item.href}>
-              <NavLink
-                to={item.href}
-                end={item.href === routes.home}
-                className="glass-pill"
-                onClick={handleNavClick}
-              >
-                {item.label}
-              </NavLink>
-            </li>
-          ))}
+        <ul className="hidden items-center gap-3 md:flex">
+          {navItems.map((item) => {
+            const isActive = item.href === routes.home ? pathname === '/' : pathname.startsWith(item.href);
+            return (
+              <li key={item.href}>
+                <GlassButton
+                  to={item.href}
+                  variant={isActive ? 'brand' : 'black'}
+                  size="md"
+                 
+                >
+                  {item.label}
+                </GlassButton>
+              </li>
+            );
+          })}
         </ul>
 
-        <div className="ml-auto flex items-center gap-3">
+        <div className="flex items-center gap-3">
           <ThemeToggle />
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="glass-icon-btn md:hidden"
+            className="glass-circle-btn mobile-only-btn h-11! w-11! rounded-xl!"
           >
-            <svg
-              viewBox="0 0 24 24"
-              width="22"
-              height="22"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
               {open ? (
                 <>
                   <line x1="5" y1="5" x2="19" y2="19" />
@@ -77,20 +70,20 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <div className="w-full border-t border-[var(--color-line)] md:hidden">
-          <ul className="mx-auto flex w-[96vw] flex-col gap-2 py-4">
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <NavLink
-                  to={item.href}
-                  end={item.href === routes.home}
-                  className="glass-pill w-full justify-center"
-                  onClick={handleNavClick}
-                >
-                  {item.label}
-                </NavLink>
-              </li>
-            ))}
+        <div className="glass-nav mt-2.5 rounded-2xl p-4 md:hidden">
+          <ul className="flex flex-col gap-2.5">
+            {navItems.map((item) => {
+              const isActive = item.href === routes.home ? pathname === '/' : pathname.startsWith(item.href);
+              return (
+                <li key={item.href}>
+                  <NavLink to={item.href} end={item.href === routes.home} onClick={() => setOpen(false)} className="block">
+                    <GlassButton variant={isActive ? 'brand' : 'black'} size="md" wide>
+                      {item.label}
+                    </GlassButton>
+                  </NavLink>
+                </li>
+              );
+            })}
           </ul>
         </div>
       )}

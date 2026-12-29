@@ -1,3 +1,4 @@
+import { ScrollToTopButton } from './components/layout/ScrollToTopButton';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
@@ -10,6 +11,9 @@ if (!container) {
 
 createRoot(container).render(
   <StrictMode>
-    <App />
+    <>
+      <App />
+      <ScrollToTopButton />
+    </>
   </StrictMode>,
 );

@@ -1,82 +1,45 @@
 import { config } from 'dotenv';
-import { eq } from 'drizzle-orm';
+import { count } from 'drizzle-orm';
 import { db } from '../src/db/client.js';
-import {
-  projects as projectsTable,
-  projectMedia,
-  profileMeta,
-} from '../src/db/schema.js';
-import { projects } from '../src/data/projects.js';
-import { profile } from '../src/data/profile.js';
+import { profileSettings, projects, experiences, skills } from '../src/db/schema.js';
+import { SEED_PORTFOLIO } from '../src/data/seedData.js';
 
 config({ path: '.env.local' });
 config();
 
-async function syncProjects() {
-  console.log(`Syncing ${projects.length} projects…`);
-  for (const p of projects) {
-    await db
-      .insert(projectsTable)
-      .values({
-        slug: p.slug,
-        title: p.title,
-        tagline: p.tagline,
-        year: p.year,
-        status: p.status,
-        category: p.category,
-        updatedAt: new Date(),
-      })
-      .onConflictDoUpdate({
-        target: projectsTable.slug,
-        set: {
-          title: p.title,
-          tagline: p.tagline,
-          year: p.year,
-          status: p.status,
-          category: p.category,
-          updatedAt: new Date(),
-        },
-      });
+async function main() {
+  console.log('Seeding Neon PostgreSQL database...');
+  const [{ value: pCount }] = await db.select({ value: count() }).from(profileSettings);
+  if (pCount === 0) {
+    const { id: _id, ...profileData } = SEED_PORTFOLIO.profile;
+    void _id;
+    await db.insert(profileSettings).values(profileData);
   }
-}
-
-async function syncMedia() {
-  console.log('Syncing project media…');
-  for (const p of projects) {
-    await db.delete(projectMedia).where(eq(projectMedia.slug, p.slug));
-    const shots = p.screenshots ?? [];
-    for (let i = 0; i < shots.length; i += 1) {
-      const src = shots[i];
-      await db.insert(projectMedia).values({
-        id: `${p.slug}-${i}`,
-        slug: p.slug,
-        kind: 'image',
-        src,
-        sort: i,
-      });
+  const [{ value: prCount }] = await db.select({ value: count() }).from(projects);
+  if (prCount === 0) {
+    for (const item of SEED_PORTFOLIO.projects) {
+      const { id: _id, ...row } = item;
+      void _id;
+      await db.insert(projects).values(row);
     }
   }
+  const [{ value: eCount }] = await db.select({ value: count() }).from(experiences);
+  if (eCount === 0) {
+    for (const item of SEED_PORTFOLIO.experiences) {
+      const { id: _id, ...row } = item;
+      void _id;
+      await db.insert(experiences).values(row);
+    }
+  }
+  const [{ value: sCount }] = await db.select({ value: count() }).from(skills);
+  if (sCount === 0) {
+    for (const item of SEED_PORTFOLIO.skills) {
+      const { id: _id, ...row } = item;
+      void _id;
+      await db.insert(skills).values(row);
+    }
+  }
+  console.log('Database sync complete.');
 }
 
-async function syncProfile() {
-  console.log('Syncing profile metadata…');
-  await db
-    .insert(profileMeta)
-    .values({ key: 'availability', value: profile.availability })
-    .onConflictDoUpdate({
-      target: profileMeta.key,
-      set: { value: profile.availability },
-    });
-}
-
-async function main() {
-  await syncProjects();
-  await syncMedia();
-  await syncProfile();
-  console.log('Done.');
-}
-
-main().catch((err: unknown) => {
-  console.error(err);
-  process.exit(1);
-});
+main().catch((err: unknown) => { console.error(err); process.exit(1); });
