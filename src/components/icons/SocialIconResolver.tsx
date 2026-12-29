@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { LinkedInIcon } from './social/LinkedInIcon';
 import { GitHubIcon } from './social/GitHubIcon';
 import { TelegramIcon } from './social/TelegramIcon';

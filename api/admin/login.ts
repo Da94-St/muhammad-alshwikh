@@ -51,7 +51,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (typeof vis.__adminLoginEmail === 'string' && vis.__adminLoginEmail) storedEmail = vis.__adminLoginEmail.toLowerCase();
     if (typeof vis.__adminPasswordHash === 'string' && vis.__adminPasswordHash) storedHash = vis.__adminPasswordHash;
     if (typeof vis.__telegramUser === 'string' && vis.__telegramUser) storedTg = vis.__telegramUser;
-  } catch {}
+  } catch { /* fallback to env */ }
   const submittedHash = crypto.createHmac('sha256', process.env.JWT_SECRET || 'fallback-dev-secret-change-in-production-32chars').update(parsed.data.password).digest('hex');
   const passOk = storedHash ? submittedHash === storedHash : Boolean(process.env.ADMIN_PASSWORD) && parsed.data.password === process.env.ADMIN_PASSWORD;
   if (parsed.data.email.toLowerCase() !== storedEmail || !passOk) { res.status(401).json({ error: 'Invalid admin email or password.' }); return; }

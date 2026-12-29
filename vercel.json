@@ -37,6 +37,14 @@
   ],
   "rewrites": [
     {
+      "source": "/api/admin/credentials",
+      "destination": "/api/admin/profile"
+    },
+    {
+      "source": "/api/admin/restore",
+      "destination": "/api/admin/profile"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

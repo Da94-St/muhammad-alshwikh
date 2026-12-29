@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import { desc, eq } from 'drizzle-orm';
 import { db } from '../../src/db/client.js';
 import { profileSettings, configRevisions } from '../../src/db/schema.js';
@@ -21,7 +22,45 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return;
   }
 
+  if (req.method === 'POST') {
+    const rawBody = parseBody(req) as Record<string, unknown>;
+    const revId = Number(rawBody?.revisionId);
+    if (!revId) { res.status(400).json({ error: 'Invalid revisionId' }); return; }
+    const [rev] = await db.select().from(profileRevisions).where(eq(profileRevisions.id, revId)).limit(1);
+    if (!rev) { res.status(404).json({ error: 'Revision not found' }); return; }
+    const [current] = await db.select().from(profileSettings).limit(1);
+    if (!current) { res.status(404).json({ error: 'Profile settings missing' }); return; }
+    const snap = rev.snapshotJson as Record<string, unknown>;
+    const { id: _id, updatedAt: _u, ...rest } = snap;
+    void _id;
+    void _u;
+    await db.update(profileSettings).set({ ...rest, updatedAt: new Date() }).where(eq(profileSettings.id, current.id));
+    res.status(200).json({ ok: true });
+    return;
+  }
+
   if (req.method === 'PUT') {
+    const rawBody = parseBody(req) as Record<string, unknown>;
+    if (typeof rawBody?.adminEmail === 'string' && !('fullName' in rawBody)) {
+      const adminEmail = rawBody.adminEmail.trim().toLowerCase();
+      const newPassword = typeof rawBody.newPassword === 'string' ? rawBody.newPassword : '';
+      const telegramUser = typeof rawBody.telegramUser === 'string' ? rawBody.telegramUser.trim() : '';
+      if (!adminEmail.includes('@')) { res.status(400).json({ error: 'Valid email required.' }); return; }
+      if (newPassword && newPassword.length < 8) { res.status(400).json({ error: 'Password must be at least 8 characters.' }); return; }
+      const [row] = await db.select().from(profileSettings).limit(1);
+      if (!row) { res.status(404).json({ error: 'Profile settings not found.' }); return; }
+      const nextVis: Record<string, unknown> = { ...(row.sectionVisibilityJson ?? {}), __adminLoginEmail: adminEmail };
+      if (newPassword.length >= 8) {
+        const salt = process.env.JWT_SECRET || 'fallback-dev-secret-change-in-production-32chars';
+        nextVis.__adminPasswordHash = crypto.createHmac('sha256', salt).update(newPassword).digest('hex');
+      }
+      if (telegramUser) {
+        nextVis.__telegramUser = telegramUser.startsWith('@') ? telegramUser : '@' + telegramUser;
+      }
+      await db.update(profileSettings).set({ sectionVisibilityJson: nextVis as Record<string, boolean>, updatedAt: new Date() }).where(eq(profileSettings.id, row.id));
+      res.status(200).json({ ok: true });
+      return;
+    }
     const body = parseBody<Record<string, unknown>>(req);
     const note = typeof body.revisionNote === 'string' ? body.revisionNote : 'Updated profile & site settings';
     const existing = await db.select().from(profileSettings).limit(1);
