@@ -214,7 +214,7 @@ export default defineConfig({
     target: 'es2022',
     sourcemap: false,
     minify: 'esbuild',
-    cssMinify: true,
+    cssMinify: false,
     rolldownOptions: {
       output: {
         codeSplitting: {
