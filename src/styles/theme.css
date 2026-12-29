@@ -1972,31 +1972,26 @@ body {
 
 
 
-/* Direct Light & Dark Glass Surface Rules (Identical in Vite Dev & Vercel Production Build) */
-.glass {
-  background: var(--color-glass) !important;
-  backdrop-filter: blur(16px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(165%) !important;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.10), inset 0 1px 0 var(--color-line-hi) !important;
-}
-.glass-panel {
-  background: var(--color-glass-hi) !important;
-  backdrop-filter: blur(14px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
-}
 
-/* Frosted Light Mode Glass Contrast over #f3f4f6 Surface */
+/* Exact CodeNexus Light Theme Surface & Frosted Glass Contrast */
+html {
+  background-color: #f3f4f6 !important;
+}
+html[data-theme='dark'] {
+  background-color: #07090e !important;
+}
 .glass,
 .glass-panel {
-  background: rgba(255, 255, 255, 0.58) !important;
-  border: 1px solid rgba(255, 255, 255, 0.88) !important;
-  backdrop-filter: blur(16px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(165%) !important;
-  box-shadow: 0 8px 32px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  background-color: rgba(255, 255, 255, 0.4) !important;
+  background-image: none !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
 }
 [data-theme='dark'] .glass,
 [data-theme='dark'] .glass-panel {
-  background: rgba(15, 23, 42, 0.62) !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  background-color: rgba(15, 23, 42, 0.58) !important;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.50) !important;
 }
