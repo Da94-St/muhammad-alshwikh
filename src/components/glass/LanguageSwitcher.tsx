@@ -115,7 +115,6 @@ export function LanguageSwitcher() {
     document.documentElement.lang = activeLang;
     document.documentElement.setAttribute('translate', 'no');
 
-    if (pathname.startsWith('/admin')) return;
     let cancelled = false;
 
     async function runTranslation() {
@@ -159,7 +158,6 @@ export function LanguageSwitcher() {
   }, [activeLang, pathname]);
 
   useEffect(() => {
-    if (pathname.startsWith('/admin')) return;
     let cancelled = false;
     const warmTimer = window.setTimeout(() => {
       if (cancelled) return;
