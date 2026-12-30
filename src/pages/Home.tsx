@@ -75,17 +75,17 @@ export default function Home() {
               <div className="w-full max-w-3xl">
                 <VectorBoundingBox
                   label={
-                    <span className="inline-flex max-w-full items-center justify-center gap-2.5 sm:gap-5 md:gap-6">
+                    <span className="inline-flex max-w-full items-center justify-center gap-1.5 sm:gap-5 md:gap-6">
                       <PhoenixMark
-                        size={106}
+                        size={96}
                         alt=""
-                        className="h-12 w-12 shrink-0 object-contain drop-shadow-[0_4px_12px_rgba(6,182,212,0.35)] sm:h-16 sm:w-16 md:h-20 md:w-20"
+                        className="h-8 w-8 shrink-0 object-contain drop-shadow-[0_4px_12px_rgba(6,182,212,0.35)] sm:h-16 sm:w-16 md:h-20 md:w-20"
                       />
-                      <span className="truncate">{profile.fullName}</span>
+                      <span className="whitespace-nowrap text-[15px] sm:text-2xl md:text-3xl">{profile.fullName}</span>
                       <PhoenixMark
-                        size={104}
+                        size={96}
                         alt=""
-                        className="h-12 w-12 shrink-0 object-contain drop-shadow-[0_4px_12px_rgba(168,85,247,0.35)] sm:h-16 sm:w-16 md:h-20 md:w-20"
+                        className="h-8 w-8 shrink-0 object-contain drop-shadow-[0_4px_12px_rgba(168,85,247,0.35)] sm:h-16 sm:w-16 md:h-20 md:w-20"
                       />
                     </span>
                   }
