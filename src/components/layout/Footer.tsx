@@ -24,7 +24,7 @@ export function Footer() {
         <div className="h-1 w-full bg-gradient-to-r from-cyan-500 via-violet-500 to-teal-400 opacity-75" />
 
         <div className="px-7 py-11 sm:px-10 md:px-12">
-          <div className="grid grid-cols-1 gap-10 text-center md:grid-cols-[1.75fr_1fr_1.15fr_1.5fr] md:gap-10 md:text-left">
+          <div className="grid grid-cols-1 gap-10 text-center md:grid-cols-[1.75fr_1fr_1.15fr_1.5fr] md:gap-10 md:text-start">
             <div>
               <Link to={routes.home} className="group inline-flex items-center gap-3.5" aria-label="Home">
                 <PhoenixMark size={50} alt="" className="transition-transform duration-300 group-hover:rotate-6" />
@@ -52,7 +52,7 @@ export function Footer() {
                 <li><Link to={routes.contact} className="footer-link">Contact</Link></li>
                 <li>
                   <a href={profile.resumeUrl || '/resume.pdf'} target="_blank" rel="noopener noreferrer" className="footer-link">
-                    Resume ↗
+                    Resumé ↗
                   </a>
                 </li>
               </ul>
@@ -79,7 +79,7 @@ export function Footer() {
               <ul className="space-y-3">
                 <li>
                   <GlassButton
-                href={`mailto:${profile.email}`}
+                href={`mailto:$<span className="notranslate">{profile.email}</span>`}
                 variant="purple"
                 size="md"
               >
@@ -121,7 +121,7 @@ export function Footer() {
         </div>
 
         <div className="border-t border-[var(--color-line)] px-7 py-5 sm:px-10 md:px-12">
-          <div className="flex flex-col items-center justify-between gap-2 text-center text-sm text-[var(--color-dim)] sm:flex-row sm:text-left">
+          <div className="flex flex-col items-center justify-between gap-2 text-center text-sm text-[var(--color-dim)] sm:flex-row sm:text-start">
             <p className="font-medium">© {year} {profile.fullName}. All rights reserved.</p>
             
           </div>

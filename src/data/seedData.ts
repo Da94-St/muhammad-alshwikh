@@ -291,14 +291,7 @@ export const SEED_PORTFOLIO: SeedPortfolioData = {
     "summary": "Premium digital marketplace and engineering platform offering AI automation, full-stack web applications, and cybersecurity solutions with real-time telemetry and Stripe payments.",
     "architectureNotes": "Next.js App Router with React 19, Tailwind CSS v4 frosted glass UI, interactive particle canvas, AI assistant, and Stripe checkout integration.",
     "metricsBadge": "Full-Stack SaaS & Marketplace",
-    "techStack": [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "PostgreSQL",
-      "Stripe"
-    ],
+    "techStack": ["Next.js", "TypeScript", "Tailwind CSS", "Stripe"],
     "thumbnailUrl": "",
     "liveUrl": "https://codenexus-da.vercel.app/",
     "repoUrl": "https://github.com",

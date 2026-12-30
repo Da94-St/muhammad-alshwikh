@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { routes, navItems } from '../../lib/routes';
 import { PhoenixMark } from '../icons/PhoenixMark';
 import { ThemeToggle } from '../glass/ThemeToggle';
+import { LanguageSwitcher } from '../glass/LanguageSwitcher';
 import { GlassButton } from '../glass/GlassButton';
 import { usePortfolio } from '../../context/PortfolioContext';
 
@@ -43,6 +44,7 @@ export function Navbar() {
         </ul>
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <LanguageSwitcher />
           <ThemeToggle />
           <button
             type="button"

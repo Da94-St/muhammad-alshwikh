@@ -68,19 +68,33 @@ export default function Projects() {
               className="glass group cursor-pointer overflow-hidden rounded-3xl flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5"
             >
               <div>
-                <div className="relative aspect-video w-full overflow-hidden border-b border-[var(--color-line)]">
-                  {proj.thumbnailUrl && (
+                {proj.thumbnailUrl ? (
+                  <div className="relative aspect-video w-full overflow-hidden border-b border-[var(--color-line)]">
                     <img
                       src={proj.thumbnailUrl}
                       alt={proj.title}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
                     />
-                  )}
-                  <span className="absolute left-4 top-4 rounded-full bg-slate-950/80 px-3 py-1 font-mono text-xs font-semibold text-cyan-300 backdrop-blur-md">
-                    {proj.category}
-                  </span>
-                </div>
+                    <span className="absolute left-4 top-4 rounded-full bg-slate-950/80 px-3 py-1 font-mono text-xs font-semibold text-cyan-300 backdrop-blur-md">
+                      {proj.category}
+                    </span>
+                  </div>
+                ) : (
+                  <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden border-b border-[var(--color-line)] bg-gradient-to-br from-sky-500/15 via-cyan-500/10 to-purple-500/15 px-6">
+                    <span className="absolute left-4 top-4 rounded-full bg-slate-950/80 px-3 py-1 font-mono text-xs font-semibold text-cyan-300 backdrop-blur-md">
+                      {proj.category}
+                    </span>
+                    <div className="text-center">
+                      <span className="hero-brand-gradient text-2xl sm:text-3xl font-black tracking-tight">
+                        {proj.title}
+                      </span>
+                      <p className="mt-1 font-mono text-xs font-bold uppercase tracking-widest text-[var(--color-dim)]">
+                        {proj.metricsBadge || proj.category}
+                      </p>
+                    </div>
+                  </div>
+                )}
 
                                 <div className="px-6 pt-6 pb-4 sm:px-7 sm:pt-7 sm:pb-4 space-y-3.5">
                   <div className="flex items-start justify-between gap-3">
@@ -130,7 +144,7 @@ export default function Projects() {
 
       {activeModalProject && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-md" onClick={() => setModalSlug(null)}>
-          <div className="glass-select-menu max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-3xl p-7 sm:p-9" onClick={(e) => e.stopPropagation()}>
+          <div className="relative max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-white/95 bg-white/90 p-7 shadow-[0_24px_60px_rgba(15,23,42,0.32)] backdrop-blur-2xl dark:border-white/15 dark:bg-slate-900/92 sm:p-9" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-start justify-between gap-4 border-b border-[var(--color-line)] pb-5">
               <div>
                 <span className="inline-block rounded-full border border-cyan-500/35 bg-cyan-500/10 px-3 py-0.5 font-mono text-xs font-bold uppercase tracking-wider text-[var(--color-accent-2)]">
@@ -147,16 +161,25 @@ export default function Projects() {
               {activeModalProject.summary}
             </p>
 
-            <div className="mt-5 rounded-2xl border border-[var(--color-line)] bg-slate-900/[0.03] p-5 dark:bg-white/[0.04] space-y-3 text-base leading-relaxed text-[var(--color-dim)] [&_h3]:text-lg [&_h3]:font-extrabold [&_h3]:text-[var(--color-ink)] [&_li]:ml-5 [&_li]:list-disc [&_strong]:text-[var(--color-ink)]">
-              <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                {activeModalProject.architectureNotes || activeModalProject.summary}
-              </ReactMarkdown>
+            <div className="glass mt-5 rounded-2xl p-6 sm:p-7 space-y-3.5">
+              <div className="flex items-center gap-2 border-b border-[var(--color-line)] pb-3">
+                <span className="h-2 w-2 rounded-full bg-cyan-500 shadow-[0_0_8px_#06b6d4]" />
+                <span className="font-mono text-xs font-extrabold uppercase tracking-wider text-[var(--color-accent-2)]">
+                  System Architecture &amp; Engineering Notes
+                </span>
+              </div>
+              <div className="space-y-3 text-base leading-relaxed text-[var(--color-ink)] [&_h3]:text-lg [&_h3]:font-extrabold [&_h3]:text-[var(--color-ink)] [&_li]:ml-5 [&_li]:list-disc [&_strong]:font-extrabold [&_strong]:text-[var(--color-ink)]">
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                  {activeModalProject.architectureNotes || activeModalProject.summary}
+                </ReactMarkdown>
+              </div>
             </div>
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-line)] pt-5">
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-2">
                 {activeModalProject.techStack.map((t) => (
-                  <span key={t} className="rounded-full border border-[var(--color-line)] px-3 py-1 font-mono text-xs font-semibold text-[var(--color-dim)]">
+                  <span key={t} className="tech-badge">
+                    <span className="tech-badge__dot" />
                     {t}
                   </span>
                 ))}

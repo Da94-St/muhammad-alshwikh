@@ -1,3 +1,4 @@
+import type { AboutConfig, ContactConfig } from '../data/seedData.js';
 import {
   pgTable,
   serial,
@@ -42,6 +43,8 @@ export const profileSettings = pgTable('profile_settings', {
   footerLinksJson: jsonb('footer_links_json').$type<FooterLinkItem[]>().notNull().default([]),
   sectionVisibilityJson: jsonb('section_visibility_json').$type<SectionVisibilityMap>().notNull().default({}),
   themeConfigJson: jsonb('theme_config_json').$type<ThemeConfig>().notNull().default({}),
+  aboutConfigJson: jsonb('about_config_json').$type<AboutConfig>().notNull().default({} as AboutConfig),
+  contactConfigJson: jsonb('contact_config_json').$type<ContactConfig>().notNull().default({} as ContactConfig),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
 });
 

@@ -82,7 +82,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       statsJson: Array.isArray(body.statsJson) ? body.statsJson : SEED_PORTFOLIO.profile.statsJson,
       footerLinksJson: Array.isArray(body.footerLinksJson) ? body.footerLinksJson : SEED_PORTFOLIO.profile.footerLinksJson,
       sectionVisibilityJson: (body.sectionVisibilityJson as Record<string, boolean>) ?? SEED_PORTFOLIO.profile.sectionVisibilityJson,
-      themeConfigJson: (body.themeConfigJson as Record<string, unknown>) ?? SEED_PORTFOLIO.profile.themeConfigJson,
+      themeConfigJson: (body.themeConfigJson as Record<string, unknown>) ?? existing[0]?.themeConfigJson ?? SEED_PORTFOLIO.profile.themeConfigJson,
+      aboutConfigJson: (body.aboutConfigJson as typeof SEED_PORTFOLIO.profile.aboutConfigJson) ?? existing[0]?.aboutConfigJson ?? SEED_PORTFOLIO.profile.aboutConfigJson,
+      contactConfigJson: (body.contactConfigJson as typeof SEED_PORTFOLIO.profile.contactConfigJson) ?? existing[0]?.contactConfigJson ?? SEED_PORTFOLIO.profile.contactConfigJson,
       updatedAt: new Date(),
     };
 

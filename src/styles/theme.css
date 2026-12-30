@@ -1980,3 +1980,52 @@ body {
     font-size: 0.75rem !important;
   }
 }
+
+
+/* Hide Google Translate Top Frame Bar & Preserve Sticky Navbar Position */
+body {
+  top: 0 !important;
+}
+.goog-te-banner-frame.skiptranslate,
+iframe.skiptranslate,
+.goog-te-gadget,
+#goog-gt-tt,
+.goog-te-balloon-frame {
+  display: none !important;
+}
+.goog-text-highlight {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+
+/* Preserve Exact 3D Glass Button Shadow Geometry in Arabic RTL Mode */
+[dir="rtl"] .button-wrap {
+  direction: ltr;
+}
+[dir="rtl"] .glass-spec-btn span {
+  direction: rtl;
+}
+
+
+/* Frosted Glass Blur for Tinted Tech Stack Badges (Preserves --tb-bg & --tb-border Colors) */
+.tech-badge {
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+}
+
+
+/* Mirror Footer Link Hover & Arrow Direction in Arabic RTL */
+[dir="rtl"] .footer-link::before {
+  content: "‹";
+  transform: translateX(6px);
+}
+[dir="rtl"] .footer-link::after {
+  transform-origin: right center;
+}
+[dir="rtl"] .footer-link:hover {
+  transform: translateX(-4px);
+}
+[dir="rtl"] .footer-link:hover::before {
+  transform: translateX(0);
+}

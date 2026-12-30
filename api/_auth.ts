@@ -20,7 +20,7 @@ export async function signAdminToken(email: string): Promise<string> {
   return new SignJWT({ email, role: 'admin' })
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
-    .setExpirationTime('7d')
+    .setExpirationTime('30m')
     .sign(getJwtSecret());
 }
 
@@ -31,7 +31,7 @@ export function setSessionCookie(res: VercelResponse, token: string): void {
     'Path=/',
     'HttpOnly',
     'SameSite=Lax',
-    `Max-Age=${60 * 60 * 24 * 7}`,
+    'Max-Age=0',
     isProd ? 'Secure' : '',
   ]
     .filter(Boolean)
@@ -40,7 +40,7 @@ export function setSessionCookie(res: VercelResponse, token: string): void {
 }
 
 export function clearSessionCookie(res: VercelResponse): void {
-  res.setHeader('Set-Cookie', `${COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`);
+  res.setHeader('Set-Cookie', `${COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=1800`);
 }
 
 export async function verifyAdminRequest(req: VercelRequest): Promise<{ email: string } | null> {

@@ -62,7 +62,7 @@ export const projects: Project[] = [
     tags: ['AI', '3D Animation', 'Glassmorphism'],
     stack: ['React', 'Three.js', 'Tailwind', 'AI'],
     thumbnail: '/projects/nova-tech.png',
-    liveUrl: 'https://nova-tech-da.vercel.app', 
+    liveUrl: 'https://nova-tech-da.vercel.app/', 
     repoUrl: 'https://github.com/Da94-St/nova-tech',
     metrics: {
       Content: 'AI Generated',

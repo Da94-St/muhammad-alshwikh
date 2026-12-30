@@ -2,7 +2,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { SEED_PORTFOLIO, type SeedPortfolioData } from '../data/seedData';
 
-const CACHE_KEY = 'muhammad_portfolio_v2';
+const CACHE_KEY = 'muhammad_portfolio_v6';
 
 interface PortfolioContextValue {
   data: SeedPortfolioData;
@@ -16,15 +16,42 @@ const PortfolioContext = createContext<PortfolioContextValue>({
   refresh: async () => undefined,
 });
 
+function resolveCanonicalLiveUrl(slug: string, title: string, current: string): string {
+  const key = `${slug} ${title}`.toLowerCase();
+  if (key.includes('visor')) return 'https://distro-visor.vercel.app/';
+  if (key.includes('artec')) return 'https://artec-k.vercel.app/';
+  if (key.includes('voltique')) return 'https://voltique-bay.vercel.app/';
+  if (key.includes('nova')) return 'https://nova-tech-da.vercel.app/';
+  if (key.includes('codenexus')) return 'https://codenexus-da.vercel.app/';
+  return current;
+}
+
+function normalizeData(raw: SeedPortfolioData): SeedPortfolioData {
+  const list = Array.isArray(raw.projects) && raw.projects.length > 0 ? raw.projects : SEED_PORTFOLIO.projects;
+  const hasCodeNexus = list.some((p) => p.slug === 'codenexus' || p.title.toLowerCase().includes('codenexus'));
+  const codeNexusSeed = SEED_PORTFOLIO.projects.find((p) => p.slug === 'codenexus');
+  const merged = !hasCodeNexus && codeNexusSeed ? [...list, codeNexusSeed] : list;
+  return {
+    ...raw,
+    projects: merged
+      .map((p) => ({
+        ...p,
+        sortOrder: p.slug === 'codenexus' ? 4 : p.slug === 'distrovisor' ? 5 : p.sortOrder,
+        liveUrl: resolveCanonicalLiveUrl(p.slug, p.title, p.liveUrl),
+      }))
+      .sort((a, b) => a.sortOrder - b.sortOrder || a.id - b.id),
+  };
+}
+
 export function PortfolioProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<SeedPortfolioData>(() => {
     try {
       const cached = sessionStorage.getItem(CACHE_KEY);
-      if (cached) return JSON.parse(cached) as SeedPortfolioData;
+      if (cached) return normalizeData(JSON.parse(cached) as SeedPortfolioData);
     } catch {
       /* ignore */
     }
-    return SEED_PORTFOLIO;
+    return normalizeData(SEED_PORTFOLIO);
   });
   const [loading, setLoading] = useState(true);
 
@@ -34,9 +61,10 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
       if (res.ok) {
         const fresh = (await res.json()) as SeedPortfolioData;
         if (fresh?.profile) {
-          setData(fresh);
+          const normalized = normalizeData(fresh);
+          setData(normalized);
           try {
-            sessionStorage.setItem(CACHE_KEY, JSON.stringify(fresh));
+            sessionStorage.setItem(CACHE_KEY, JSON.stringify(normalized));
           } catch {
             /* ignore */
           }

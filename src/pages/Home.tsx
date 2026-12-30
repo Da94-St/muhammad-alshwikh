@@ -39,13 +39,13 @@ export default function Home() {
                 />
               </div>
 
-              <div className="text-center lg:text-left">
+              <div className="text-center lg:text-start">
                 <div className="mb-4 inline-flex items-center gap-2.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-4 py-1.5 text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-300">
                   <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse" />
                   {profile.availabilityText}
                 </div>
 
-                <h1 className="hero-brand-gradient text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.05]">
+                <h1 className="hero-brand-gradient text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.3] py-1">
                   {profile.fullName}
                 </h1>
 
@@ -91,13 +91,20 @@ export default function Home() {
               >
                 <div>
                   <div className="relative aspect-video w-full overflow-hidden border-b border-[var(--color-line)]">
-                    {proj.thumbnailUrl && (
+                    {proj.thumbnailUrl ? (
                       <img
                         src={proj.thumbnailUrl}
                         alt={proj.title}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                         loading="lazy"
                       />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-sky-500/15 via-cyan-500/10 to-purple-500/15 px-6 text-center">
+                        <div>
+                          <span className="hero-brand-gradient text-2xl sm:text-3xl font-black tracking-tight">{proj.title}</span>
+                          <p className="mt-1 font-mono text-xs font-bold uppercase tracking-widest text-[var(--color-dim)]">{proj.metricsBadge || proj.category}</p>
+                        </div>
+                      </div>
                     )}
                     <span className="absolute left-4 top-4 rounded-full bg-slate-950/75 px-3 py-1 font-mono text-xs font-semibold text-cyan-300 backdrop-blur-md">
                       {proj.category}

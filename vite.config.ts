@@ -86,7 +86,7 @@ function localApiPlugin(): Plugin {
           if (typeof body.code === 'string') {
             if (state.__local2faCode && body.code.trim() === state.__local2faCode) {
               state.__local2faCode = null;
-              res.setHeader('Set-Cookie', 'admin_session=local-dev-token; Path=/; HttpOnly; SameSite=Lax; Max-Age=86400');
+              res.setHeader('Set-Cookie', 'admin_session=local-dev-token; Path=/; HttpOnly; SameSite=Lax; Max-Age=1800');
               return sendJson(200, { ok: true });
             }
             return sendJson(401, { error: 'Invalid 6-digit security code.' });
@@ -116,7 +116,7 @@ function localApiPlugin(): Plugin {
         }
 
         if (url.pathname === '/api/admin/logout') {
-          res.setHeader('Set-Cookie', 'admin_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0');
+          res.setHeader('Set-Cookie', 'admin_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=1800');
           return sendJson(200, { ok: true });
         }
 

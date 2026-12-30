@@ -59,11 +59,11 @@ export default function ProjectDetail() {
 
           <div className="px-7 pt-7 pb-6 sm:px-9 sm:pt-9 sm:pb-7 space-y-5">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="glass-panel rounded-2xl p-4">
+              <div className="glass rounded-2xl p-4">
                 <p className="font-mono text-sm font-extrabold uppercase tracking-wider text-[var(--color-ink)]">Domain</p>
                 <p className="mt-1 text-base font-extrabold text-[var(--color-ink)]">{project.category}</p>
               </div>
-              <div className="glass-panel rounded-2xl p-4">
+              <div className="glass rounded-2xl p-4">
                 <p className="font-mono text-sm font-extrabold uppercase tracking-wider text-[var(--color-ink)]">Highlight &amp; Year</p>
                 <p className="mt-1 text-base font-extrabold text-teal-700 dark:text-teal-300">
                   {project.metricsBadge ? `${project.metricsBadge} · ${project.year}` : project.year}
