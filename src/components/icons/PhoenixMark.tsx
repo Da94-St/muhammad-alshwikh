@@ -9,7 +9,7 @@ interface PhoenixMarkProps {
 }
 
 export function PhoenixMark({
-  size = 32,
+  size = 34,
   className,
   alt = 'Phoenix',
 }: PhoenixMarkProps) {

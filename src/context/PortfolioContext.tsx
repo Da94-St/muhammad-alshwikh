@@ -2,7 +2,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { SEED_PORTFOLIO, type SeedPortfolioData } from '../data/seedData';
 
-const CACHE_KEY = 'muhammad_portfolio_v6';
+const CACHE_KEY = 'muhammad_portfolio_v8';
 
 interface PortfolioContextValue {
   data: SeedPortfolioData;
@@ -31,8 +31,19 @@ function normalizeData(raw: SeedPortfolioData): SeedPortfolioData {
   const hasCodeNexus = list.some((p) => p.slug === 'codenexus' || p.title.toLowerCase().includes('codenexus'));
   const codeNexusSeed = SEED_PORTFOLIO.projects.find((p) => p.slug === 'codenexus');
   const merged = !hasCodeNexus && codeNexusSeed ? [...list, codeNexusSeed] : list;
+  const rawHead = raw.profile?.headline || SEED_PORTFOLIO.profile.headline;
+  const fixedHead = /cyber/i.test(rawHead) ? rawHead : `${rawHead} · Cybersecurity`;
+  const rawSub = raw.profile?.subheadline || SEED_PORTFOLIO.profile.subheadline;
+  const fixedSub = /cyber/i.test(rawSub)
+    ? rawSub
+    : rawSub.replace('Scalable TypeScript Web Applications', 'Cybersecurity & Scalable TypeScript Web Applications');
   return {
     ...raw,
+    profile: {
+      ...raw.profile,
+      headline: fixedHead,
+      subheadline: fixedSub,
+    },
     projects: merged
       .map((p) => ({
         ...p,

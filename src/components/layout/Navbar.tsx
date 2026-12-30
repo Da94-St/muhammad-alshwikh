@@ -21,7 +21,13 @@ export function Navbar() {
           aria-label="Home"
           onClick={() => setOpen(false)}
         >
-          <PhoenixMark size={48} alt="" className="h-9 w-9 shrink-0 transition-transform duration-300 group-hover:rotate-6 sm:h-12 sm:w-12" />
+          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center sm:h-11 sm:w-11">
+            <PhoenixMark
+              size={72}
+              alt=""
+              className="h-full w-full scale-[1.45] object-contain transition-transform duration-300 group-hover:rotate-6 group-hover:scale-[1.52] sm:scale-[1.5] sm:group-hover:scale-[1.58]"
+            />
+          </span>
           <span className="nav-brand-gradient truncate">{data.profile.fullName}</span>
         </Link>
 

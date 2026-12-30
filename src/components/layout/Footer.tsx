@@ -27,7 +27,13 @@ export function Footer() {
           <div className="grid grid-cols-1 gap-10 text-center md:grid-cols-[1.75fr_1fr_1.15fr_1.5fr] md:gap-10 md:text-start">
             <div>
               <Link to={routes.home} className="group inline-flex items-center gap-3.5" aria-label="Home">
-                <PhoenixMark size={50} alt="" className="transition-transform duration-300 group-hover:rotate-6" />
+                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center">
+                  <PhoenixMark
+                    size={76}
+                    alt=""
+                    className="h-full w-full scale-[1.45] object-contain transition-transform duration-300 group-hover:rotate-6 group-hover:scale-[1.52]"
+                  />
+                </span>
                 <span className="nav-brand-gradient">{profile.fullName}</span>
               </Link>
 

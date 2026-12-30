@@ -4,6 +4,7 @@ import { usePortfolio } from '../context/PortfolioContext';
 import { Section } from '../components/layout/Section';
 import { GlassButton } from '../components/glass/GlassButton';
 import { VectorBoundingBox } from '../components/glass/VectorBoundingBox';
+import { PhoenixMark } from '../components/icons/PhoenixMark';
 import { routes } from '../lib/routes';
 
 const TITLES = [
@@ -11,7 +12,7 @@ const TITLES = [
   'Full-Stack TypeScript Developer',
   'Machine Learning and RAG Architect',
   'Data Science and Predictive Analytics',
-  'Security and Cloud Systems',
+  'Cybersecurity & Cloud Systems',
 ];
 
 export default function Home() {
@@ -27,8 +28,13 @@ export default function Home() {
     <div className="space-y-6">
       {vis.hero !== false && (
         <section className="mx-auto w-[95vw] pt-6 md:pt-10">
-          <div className="glass rounded-3xl p-7 sm:p-10 lg:p-14">
-            <div className="grid items-center gap-10 lg:grid-cols-[auto_1fr]">
+          <div className="glass relative overflow-hidden rounded-3xl p-7 sm:p-10 lg:p-14">
+            <PhoenixMark
+              size={1200}
+              alt=""
+              className="pointer-events-none absolute inset-0 z-0 m-auto h-[94%] w-[94%] object-contain opacity-[0.14]"
+            />
+            <div className="relative z-10 grid items-center gap-10 lg:grid-cols-[auto_1fr]">
               <div className="relative mx-auto lg:mx-0">
                 <div className="rounded-full bg-gradient-to-tr from-cyan-500/40 via-violet-500/30 to-teal-400/40 p-1.5 shadow-[0_18px_45px_rgba(6,182,212,0.22)]">
                   <img src="/mine.png" alt={profile.fullName} width={220} height={220} className="hero-portrait block" />
@@ -53,7 +59,7 @@ export default function Home() {
                   {profile.headline}
                 </p>
 
-                <p className="mt-4 max-w-3xl text-base sm:text-lg leading-relaxed text-[var(--color-dim)]">
+                <p className="mt-4 max-w-3xl text-lg sm:text-xl font-semibold leading-relaxed text-[var(--color-ink)]/85">
                   {profile.subheadline}
                 </p>
 
@@ -65,10 +71,24 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="mt-12 flex w-full justify-center pb-4">
+            <div className="relative z-10 mt-12 flex w-full justify-center pb-4">
               <div className="w-full max-w-3xl">
                 <VectorBoundingBox
-                  label={profile.fullName}
+                  label={
+                    <span className="inline-flex max-w-full items-center justify-center gap-2.5 sm:gap-5 md:gap-6">
+                      <PhoenixMark
+                        size={106}
+                        alt=""
+                        className="h-12 w-12 shrink-0 object-contain drop-shadow-[0_4px_12px_rgba(6,182,212,0.35)] sm:h-16 sm:w-16 md:h-20 md:w-20"
+                      />
+                      <span className="truncate">{profile.fullName}</span>
+                      <PhoenixMark
+                        size={104}
+                        alt=""
+                        className="h-12 w-12 shrink-0 object-contain drop-shadow-[0_4px_12px_rgba(168,85,247,0.35)] sm:h-16 sm:w-16 md:h-20 md:w-20"
+                      />
+                    </span>
+                  }
                   hoverLabel={<span className="vbb-titles">{TITLES.map((t) => <span key={t}>{t}</span>)}</span>}
                   hint1="Hover to reveal specializations"
                   hint2="Click to start a conversation"
@@ -101,8 +121,8 @@ export default function Home() {
                     ) : (
                       <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-sky-500/15 via-cyan-500/10 to-purple-500/15 px-6 text-center">
                         <div>
-                          <span className="hero-brand-gradient text-2xl sm:text-3xl font-black tracking-tight">{proj.title}</span>
-                          <p className="mt-1 font-mono text-xs font-bold uppercase tracking-widest text-[var(--color-dim)]">{proj.metricsBadge || proj.category}</p>
+                          <span className="hero-brand-gradient text-2xl sm:text-4xl font-black tracking-tight">{proj.title}</span>
+                          <p className="mt-1 text-md font-bold uppercase tracking-widest text-[var(--color-dim)]">{proj.metricsBadge || proj.category}</p>
                         </div>
                       </div>
                     )}
